@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.6](https://github.com/yo61/claude-skills/compare/v0.6.5...v0.6.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* **lastlight-pr-gate:** bump to v1.0.0 ([#97](https://github.com/yo61/claude-skills/issues/97)) ([df14449](https://github.com/yo61/claude-skills/commit/df14449e42c99934706012afe84394b1bd39f011))
+
 ## [0.6.5](https://github.com/yo61/claude-skills/compare/v0.6.4...v0.6.5) (2026-11-06)
 
 
