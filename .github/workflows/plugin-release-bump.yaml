@@ -49,11 +49,11 @@ jobs:
           set -euo pipefail
 
           # Validate dispatch payload shape.
-          if ! printf '%s' "$PLUGIN" | grep -qE '^[a-z0-9][a-z0-9-]*[a-z0-9]$'; then
+          if ! grep -qE '^[a-z0-9][a-z0-9-]*[a-z0-9]$' <<< "$PLUGIN"; then
             echo "::error::invalid plugin name from dispatch: $PLUGIN"
             exit 1
           fi
-          if ! printf '%s' "$TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+          if ! grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' <<< "$TAG"; then
             echo "::error::invalid tag from dispatch: $TAG"
             exit 1
           fi
