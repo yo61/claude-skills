@@ -103,11 +103,11 @@ jobs:
 
             # Defensive validation: refs are alphanumerics, dots, hyphens, slashes,
             # underscores. Repos are owner/name with the same character class.
-            if ! printf '%s' "$ref" | grep -qE '^[A-Za-z0-9._/-]+$'; then
+            if ! grep -qE '^[A-Za-z0-9._/-]+$' <<< "$ref"; then
               echo "::error::plugin '$name': ref '$ref' contains invalid characters"
               exit 1
             fi
-            if ! printf '%s' "$repo" | grep -qE '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'; then
+            if ! grep -qE '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' <<< "$repo"; then
               echo "::error::plugin '$name': resolved repo '$repo' is not a valid owner/name"
               exit 1
             fi
@@ -142,6 +142,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      # mise.lock makes this a locked install: a checksum mismatch fails the job.
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
+        with:
+          install_args: github:jdx/arbitre
+          env: false
       - uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87  # v3.1.3
         env:
           # arbitre's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md);
